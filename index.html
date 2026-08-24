@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raya Store | Curated Women's Fashion | Indiranagar, Bengaluru</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: { 500: '#E11D48', 600: '#BE123C' },
+                        neutral: { 900: '#1A1A1A' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-mesh { background: radial-gradient(circle at top right, #fff1f2, #ffffff); }
+        .accordion-content { transition: max-height 0.3s ease-out; }
+    </style>
+</head>
+<body class="bg-stone-50 text-neutral-900">
+
+    <!-- Top Bar -->
+    <div class="bg-neutral-900 text-white text-xs py-2 text-center">
+        <span class="font-medium">Rated 4.9★ by our community in Indiranagar</span> | 
+        <a href="tel:+919901567576" class="hover:text-pink-400 ml-2 underline">Call: +91 99015 67576</a>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 bg-white/90 backdrop-blur-md z-50 border-b border-stone-200">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="text-2xl font-bold font-display tracking-tight text-brand-600">RAYA STORE</div>
+            <div class="hidden md:flex space-x-8 font-medium text-sm">
+                <a href="#services" class="hover:text-brand-600">Services</a>
+                <a href="#faq" class="hover:text-brand-600">FAQ</a>
+                <a href="#contact" class="hover:text-brand-600">Location</a>
+            </div>
+            <a href="#booking" class="bg-neutral-900 text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-brand-600 transition">Book Consultation</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-20 px-6 gradient-mesh">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 bg-pink-100 text-brand-600 px-4 py-1 rounded-full text-sm font-bold mb-6">
+                <span>★ 4.9 Star Verified Reputation</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-display font-bold mb-6 leading-tight">Elevating Indiranagar's <br><span class="text-brand-600">Boutique Experience.</span></h1>
+            <p class="text-lg md:text-xl text-stone-600 mb-10 max-w-2xl mx-auto">From manual WhatsApp ordering to a seamless digital boutique. We help you scale your fashion business with professional strategy and modern infrastructure.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#booking" class="bg-brand-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-neutral-900 transition shadow-lg">Start Your Transformation</a>
+                <a href="https://wa.me/919901567576?text=Hello%20Raya%20Store,%20I%20want%20to%20inquire%20about%20your%20services." class="bg-white border border-stone-200 px-8 py-4 rounded-xl font-bold hover:bg-stone-100 transition">Message on WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 max-w-7xl mx-auto px-6">
+        <h2 class="text-3xl font-display font-bold mb-12 text-center">Boutique Solutions</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+                { title: "Signature Consultation", desc: "Expert audit of your current sales funnel and inventory flow." },
+                { title: "Turnaround Package", desc: "End-to-end implementation of your digital boutique platform." },
+                { title: "Enterprise Care", desc: "Automated stock management and high-conversion storefronts." },
+                { title: "VIP 24/7 Support", desc: "Always-on technical monitoring to keep your sales live." }
+            ].map(item => (
+                <div class="bg-white p-8 rounded-3xl border border-stone-200 shadow-sm hover:border-brand-500 transition">
+                    <h3 class="font-bold text-xl mb-3">{item.title}</h3>
+                    <p class="text-stone-600 text-sm">{item.desc}</p>
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="py-20 bg-neutral-900 text-white px-6">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-4xl font-display font-bold mb-4">Ready to Go Digital?</h2>
+            <p class="text-stone-400 mb-8">Request a personalized strategy session for your boutique.</p>
+            <form id="contactForm" class="grid md:grid-cols-2 gap-6">
+                <input type="text" placeholder="Your Name" required class="bg-white/10 p-4 rounded-xl border border-white/20 focus:outline-none focus:border-brand-500">
+                <input type="email" placeholder="Business Email" required class="bg-white/10 p-4 rounded-xl border border-white/20 focus:outline-none focus:border-brand-500">
+                <textarea placeholder="Tell us about your boutique needs" class="md:col-span-2 bg-white/10 p-4 rounded-xl border border-white/20 h-32"></textarea>
+                <button type="submit" class="md:col-span-2 bg-brand-600 py-4 rounded-xl font-bold hover:bg-white hover:text-neutral-900 transition">Submit Inquiry</button>
+            </form>
+            <div id="confirmation" class="hidden mt-6 bg-green-500/20 border border-green-500 text-green-400 p-4 rounded-xl text-center font-medium">
+                Thank you! We've received your inquiry and will contact you shortly.
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20 max-w-4xl mx-auto px-6">
+        <h2 class="text-3xl font-display font-bold mb-12 text-center">Common Questions</h2>
+        <div class="space-y-4">
+            {[
+                { q: "How long does the setup take?", a: "Typically, a full boutique implementation is live within 7-10 business days." },
+                { q: "Does this replace my Instagram sales?", a: "No, we integrate your Instagram to act as your top-of-funnel marketing channel that routes sales directly to your new store." },
+                { q: "Is the site mobile-friendly?", a: "Absolutely. 95% of our traffic comes from mobile devices, so your store is optimized for mobile-first shoppers." }
+            ].map(item => (
+                <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+                    <button class="w-full text-left p-6 font-bold flex justify-between accordion-trigger" onclick="toggleFaq(this)">
+                        {item.q} <span>+</span>
+                    </button>
+                    <div class="accordion-content max-h-0 overflow-hidden px-6 text-stone-600 pb-0">
+                        <p class="pb-6">{item.a}</p>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-100 py-12 px-6 text-center text-sm text-stone-500">
+        <div class="mb-4 font-bold text-neutral-900">RAYA STORE | Indiranagar, Bengaluru, KA</div>
+        <div class="mb-4">Contact: <a href="mailto:contact@rayastore.com" class="hover:text-brand-600">contact@rayastore.com</a> | +91 99015 67576</div>
+        <p>&copy; 2024 Raya Store. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Form Handling
+        document.getElementById('contactForm').onsubmit = function(e) {
+            e.preventDefault();
+            this.classList.add('opacity-50', 'pointer-events-none');
+            document.getElementById('confirmation').classList.remove('hidden');
+        };
+
+        // FAQ Toggle
+        function toggleFaq(el) {
+            const content = el.nextElementSibling;
+            content.style.maxHeight = content.style.maxHeight ? null : content.scrollHeight + "px";
+        }
+    </script>
+</body>
+</html>
